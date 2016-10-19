@@ -1,4 +1,3 @@
-# TaskChain - Wiki
 Here you will learn about how to use TaskChain, learn the terminology, and how to use it in supported games (or how to add support for another game!)
 
 1. [Why you should use TaskChain](why-taskchain)
