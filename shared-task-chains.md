@@ -90,7 +90,8 @@ For example, with my code that saves players inventory to a database, I have thi
 ```
 I define chainName as 
 ```java
-this.chainName = "PACKAGE_" + packageId;```
+this.chainName = "PACKAGE_" + packageId;
+```
 
 When a package is opened, it is locked to that server so that another server can not open it and manipulate it. If a player was to close a package (and triggered an async save, and an async unlock), then immediately try to re-open it, we need to ensure that the open occurs AFTER the previous save and unlock has finished!
 
