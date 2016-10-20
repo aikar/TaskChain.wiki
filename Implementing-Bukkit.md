@@ -6,6 +6,11 @@ First you will need to add the repositories (you should already have Spigot) and
 You will also need to shade the plugin into your jar.
 
 ```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+
     <repositories>
         <repository>
             <id>aikar</id>
@@ -46,6 +51,8 @@ You will also need to shade the plugin into your jar.
             </plugin>
         </plugins>
     </build>
+</project>
+
 ```
 Replace TASKCHAIN VERSION with the latest version found on the [TaskChain home page](../)
 ### Gradle
