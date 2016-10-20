@@ -1,4 +1,4 @@
-
+# Learning TaskChain Terminology
 ## TaskChain
 A Task Chain could also be called a Task Pipeline. You have a series of tasks that are executed sequentially. The tasks are "chained" together by passing their return values to the next task. The API is also a fluent interface (Method Chaining), so that is where the name TaskChain came from!
 
