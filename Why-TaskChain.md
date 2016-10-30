@@ -1,3 +1,4 @@
+#
 ## Game API's and Thread Safety
 Many games, especially in the Minecraft Eco System, have the concept of a "Main" thread. This is a thread that all of the games central logic runs on and where the world data is manipulated.
 
