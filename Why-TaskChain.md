@@ -21,7 +21,7 @@ But now you need to act on that response. As just explained, your API may not be
 
 ## Typical solutions to this
 Ok so you started a thread, did some work, have your response and need to use the API. You would likely use your games scheduler to then get back on the main thread, and call your API.
-after your API, you then need to record a success state for the mail retrieval, which also needs to be done asynchronously.
+after your API, you then need to record a success state for the operation, which also needs to be done asynchronously.
 
 Your code now likely looks like this.
 ```java
@@ -30,10 +30,18 @@ public class UglyExample {
     public void someBigOperation(Object player, Object identifier) {
         threadPool.submit(() -> {
             Object result = someLongBlockingRequest(player, identifier);
+            if (result == null) {
+                sendPlayerMessage(player, "Sorry, something failed!");
+                return;
+            }
             GameScheduler.runTaskOnMain( () -> {
-                GameAPI.doSomethingToPlayerWithResult(player, result);
+                Object opResult = GameAPI.doSomethingToPlayerWithResult(player, result);
+                if (opResult == null) {
+                    sendPlayerMessage(player, "Sorry, something failed!");
+                    return;
+                }
                 threadPool.submit(() -> {
-                    markOperationSuccessful(player, identifier);
+                    markOperationSuccessful(player, identifier, opResult);
                 });
             });
         });
@@ -42,3 +50,26 @@ public class UglyExample {
 ```
 
 Works, but super ugly!
+
+Here is it in TaskChain form!
+
+```java
+public class GoodExample {
+    TaskChainFactory taskChain;
+    public void someBigOperation(Object player, Object identifier) {
+        taskChain.newChain()
+                .asyncFirst(() -> someLongBlockingRequest(player, identifier))
+                .abortIfNull(ActionHandlers.MESSAGE, player, "Sorry, something failed!")
+                .sync((result) -> GameAPI.doSomethingToPlayerWithResult(player, result))
+                .abortIfNull(ActionHandlers.MESSAGE, player, "Sorry, something failed!")
+                .async((opResult) -> markOperationSuccessful(player, identifier, opResult))
+                .execute();
+    }
+}
+```
+
+TaskChain cleans up your code and makes it much clearer what is going out without deeply nesting callbacks.
+
+It helps ensure your code runs on the proper thread, and switches when it needs to. It also helps you build more functional code, which will encourage code re-use with task creators.
+
+All the thread switching boilerplate is removed, and you can switch back and forth between threads as much as you want without more nested callbacks.
