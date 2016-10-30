@@ -50,7 +50,7 @@ public class UglyExample {
 }
 ```
 
-Works, but super ugly!
+Works, but super ugly! And lets be fair, this is the cleaner version of what this could look like. In Minecraft/Bukkit development, you're likely going to see 3-4 more levels deep, using the Bukkit Scheduler for async tasks.
 
 Here is it in TaskChain form!
 
