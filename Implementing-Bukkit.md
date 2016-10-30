@@ -25,9 +25,8 @@ You will also need to shade the plugin into your jar.
     <dependencies>
         <dependency>
             <groupId>co.aikar</groupId>
-            <artifactId>taskchain-core</artifactId>
+            <artifactId>taskchain-bukkit</artifactId>
             <version>TASKCHAIN VERSION</version>
-            <scope>provided</scope>
         </dependency>
     </dependencies>
 
