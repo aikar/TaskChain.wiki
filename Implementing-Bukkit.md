@@ -55,7 +55,34 @@ You will also need to shade the plugin into your jar.
 ```
 Replace TASKCHAIN VERSION with the latest version found on the [TaskChain home page](../)
 ### Gradle
-TODO
+First you will need to add the repositories (you should already have Spigot) and the dependency to your build.gradle.
+You will also need to shadow the plugin into your jar.
+```gradle
+buildscript {
+    repositories {
+        jcenter()
+    }
+
+    dependencies {
+        classpath "com.github.jengelman.gradle.plugins:shadow:1.2.4"
+    }
+}
+apply plugin: "com.github.johnrengelman.shadow"
+
+repositories {
+    maven {
+        url = "http://ci.emc.gs/nexus/content/groups/aikar/"
+    }
+    maven {
+        url = "https://hub.spigotmc.org/nexus/content/groups/public/"
+    }
+}
+
+dependencies {
+    compile "co.aikar:taskchain-bukkit:<TASKCHAIN_VERSION>"
+}
+```
+Replace <TASKCHAIN_VERSION> with the latest version found on the [TaskChain home page](../)
 
 ### Ant
 Did you see my comment about getting off dinosaurs on the [README](../README.md)? Yeah... that applies here too. Please use a modern build tool like Maven or Gradle!
