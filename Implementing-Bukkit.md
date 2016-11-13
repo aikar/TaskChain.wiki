@@ -81,6 +81,8 @@ repositories {
 dependencies {
     compile "co.aikar:taskchain-bukkit:<TASKCHAIN_VERSION>"
 }
+
+build.dependsOn shadowJar
 ```
 Replace <TASKCHAIN_VERSION> with the latest version found on the [TaskChain home page](../)
 
