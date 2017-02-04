@@ -89,6 +89,14 @@ Replace <TASKCHAIN_VERSION> with the latest version found on the [TaskChain home
 ### Ant
 Did you see my comment about getting off dinosaurs on the [README](../README.md)? Yeah... that applies here too. Please use a modern build tool like Maven or Gradle!
 
+But if you really do need Ant, you can find artfacts here:
+
+http://ci.emc.gs/nexus/content/groups/aikar/co/aikar/taskchain-core/
+
+http://ci.emc.gs/nexus/content/groups/aikar/co/aikar/taskchain-bukkit/
+
+Download both of the same version, and include core and then bukkit in your build.
+
 ### Adding to your plugin
 Once the Dependency is added, you need to create a factory and store a reference to it.
 
