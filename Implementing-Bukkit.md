@@ -3,7 +3,7 @@
 
 ### Maven
 First you will need to add the repositories (you should already have Spigot) and the dependency to your pom.xml
-You will also need to shade the plugin into your jar.
+You will also need to shade the library into your plugin jar.
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -56,7 +56,7 @@ You will also need to shade the plugin into your jar.
 Replace TASKCHAIN VERSION with the latest version found on the [TaskChain home page](../)
 ### Gradle
 First you will need to add the repositories (you should already have Spigot) and the dependency to your build.gradle.
-You will also need to shadow the plugin into your jar.
+You will also need to shadow the library into your plugin jar.
 ```gradle
 buildscript {
     repositories {
