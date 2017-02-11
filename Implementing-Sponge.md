@@ -26,7 +26,7 @@ repositories {
         url = "http://ci.emc.gs/nexus/content/groups/aikar/"
     }
     maven {
-        url = "https://hub.spigotmc.org/nexus/content/groups/public/"
+        url "http://repo.spongepowered.org/maven/"
     }
 }
 
