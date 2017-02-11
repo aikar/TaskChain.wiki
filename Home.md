@@ -6,6 +6,6 @@ Here you will learn about how to use TaskChain, learn the terminology, and how t
 4. [TaskChain Usage Examples](examples)
 5. Integrating with Games
   * [Bukkit/Spigot/Paper (Minecraft)](implementing-bukkit)
-  * [Sponge (Minecraft)](#implementing-sponge) (Not done yet)
+  * [Sponge (Minecraft)](implementing-sponge)
   * [Implementing a new game](implementing-a-new-game)
 
