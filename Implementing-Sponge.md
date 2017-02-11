@@ -8,7 +8,7 @@ Requires Sponge 5.1-SNAPSHOT
 
 ### Gradle
 First you will need to add the repositories (you should already have Sponge) and the dependency to your build.gradle.
-You will also need to shadow the plugin into your jar.
+You will also need to shadow the library into your plugin jar.
 ```gradle
 buildscript {
     repositories {
@@ -40,7 +40,7 @@ Replace <TASKCHAIN_VERSION> with the latest version found on the [TaskChain home
 
 ### Maven
 First you will need to add the repositories (you should already have Sponge) and the dependency to your pom.xml
-You will also need to shade the plugin into your jar.
+You will also need to shade the library into your plugin jar.
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
