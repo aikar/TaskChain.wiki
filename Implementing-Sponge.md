@@ -23,7 +23,7 @@ apply plugin: "com.github.johnrengelman.shadow"
 
 repositories {
     maven {
-        url = "http://ci.emc.gs/nexus/content/groups/aikar/"
+        url = "https://repo.aikar.co/content/groups/aikar/"
     }
     maven {
         url "http://repo.spongepowered.org/maven/"
