@@ -14,7 +14,7 @@ You will also need to shade the library into your plugin jar.
     <repositories>
         <repository>
             <id>aikar</id>
-            <url>http://ci.emc.gs/nexus/content/groups/aikar/</url>
+            <url>https://repo.aikar.co/content/groups/aikar/</url>
         </repository>
         <repository>
             <id>spigot</id>
