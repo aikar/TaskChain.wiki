@@ -64,7 +64,7 @@ buildscript {
     }
 
     dependencies {
-        classpath "com.github.jengelman.gradle.plugins:shadow:1.2.4"
+        classpath "com.github.jengelman.gradle.plugins:shadow:2.0.1"
     }
 }
 apply plugin: "com.github.johnrengelman.shadow"
