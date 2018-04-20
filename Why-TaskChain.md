@@ -27,7 +27,9 @@ after your API, you then need to record a success state for the operation, which
 Your code now likely looks like this.
 ```java
 public class UglyExample {
+
     ExecutorService threadPool;
+
     public void someBigOperation(Object player, Object identifier) {
         threadPool.submit(() -> {
             Object result = someLongBlockingRequest(player, identifier);
@@ -47,6 +49,7 @@ public class UglyExample {
             });
         });
     }
+
 }
 ```
 
@@ -56,7 +59,9 @@ Here is it in TaskChain form!
 
 ```java
 public class GoodExample {
+
     TaskChainFactory taskChain;
+
     public void someBigOperation(Object player, Object identifier) {
         taskChain.newChain()
                 .asyncFirst(() -> someLongBlockingRequest(player, identifier))
@@ -66,6 +71,7 @@ public class GoodExample {
                 .async((opResult) -> markOperationSuccessful(player, identifier, opResult))
                 .execute();
     }
+
 }
 ```
 
