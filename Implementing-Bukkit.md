@@ -71,7 +71,7 @@ apply plugin: "com.github.johnrengelman.shadow"
 
 repositories {
     maven {
-        url = "http://ci.emc.gs/nexus/content/groups/aikar/"
+        url = "https://repo.aikar.co/content/groups/aikar/"
     }
     maven {
         url = "https://hub.spigotmc.org/nexus/content/groups/public/"
@@ -91,9 +91,9 @@ Did you see my comment about getting off dinosaurs on the [README](../README.md)
 
 But if you really do need Ant, you can find artfacts here:
 
-http://ci.emc.gs/nexus/content/groups/aikar/co/aikar/taskchain-core/
+https://repo.aikar.co/content/groups/aikar/co/aikar/taskchain-core/
 
-http://ci.emc.gs/nexus/content/groups/aikar/co/aikar/taskchain-bukkit/
+https://repo.aikar.co/content/groups/aikar/co/aikar/taskchain-bukkit/
 
 Download both of the same version, and include core and then bukkit in your build.
 
