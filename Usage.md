@@ -66,7 +66,7 @@ public class TaskChainExample {
                 factory.getImplementation().scheduleTask(60, () -> next.accept(3));
             })
             .sync(input -> { // Will be ran 3s later but didn't use .delay()
-                TaskChainUtil.log("should of got 3: " + input);
+                TaskChainUtil.log("should have got 3: " + input);
                 return 5 + input;
             })
             .storeAsData("Test1")
@@ -77,7 +77,7 @@ public class TaskChainExample {
             .delay(5 * 20) // Wait 5s
             .asyncLast(input1 -> TaskChainUtil.log("async last value 5s later: " + input1)) // Run async again, with value of 3
             .<Integer>returnData("Test1")
-            .asyncLast((val) -> TaskChainUtil.log("Should of got 8 back from data: " + val))
+            .asyncLast((val) -> TaskChainUtil.log("Should have got 8 back from data: " + val))
             .<Integer>returnData("Test1")
             .abortIf(8)
             .sync(() -> TaskChainUtil.log("Shouldn't be called"))
