@@ -87,7 +87,7 @@ build.dependsOn shadowJar
 Replace <TASKCHAIN_VERSION> with the latest version found on the [TaskChain home page](../)
 
 ### Ant
-Did you see my comment about getting off dinosaurs on the [README](../README.md)? Yeah... that applies here too. Please use a modern build tool like Maven or Gradle!
+Did you see my comment about getting off dinosaurs on the [README](https://github.com/aikar/TaskChain/blob/master/README.md#why-does-it-require-java-8)? Yeah... that applies here too. Please use a modern build tool like Maven or Gradle!
 
 But if you really do need Ant, you can find artfacts here:
 
