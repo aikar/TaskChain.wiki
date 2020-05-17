@@ -44,7 +44,7 @@ You will also need to shade the library into your plugin jar.
                             <pattern>co.aikar.taskchain</pattern>
                             <shadedPattern>[YOUR PLUGIN PACKAGE].taskchain</shadedPattern> <!-- Replace this -->
                         </relocation>
-                </relocations
+                </relocations>
                 <executions>
                     <execution>
                         <phase>package</phase>
