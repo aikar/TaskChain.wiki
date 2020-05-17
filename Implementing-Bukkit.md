@@ -26,7 +26,7 @@ You will also need to shade the library into your plugin jar.
         <dependency>
             <groupId>co.aikar</groupId>
             <artifactId>taskchain-bukkit</artifactId>
-            <version>TASKCHAIN VERSION</version>
+            <version>[TASKCHAIN VERSION]</version> <!-- Replace this with the version from TaskChain -->
         </dependency>
     </dependencies>
 
@@ -35,10 +35,16 @@ You will also need to shade the library into your plugin jar.
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>2.4.1</version>
+                <version>3.1.1</version>
                 <configuration>
                     <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml</dependencyReducedPomLocation>
                 </configuration>
+                <relocations>
+                        <relocation>
+                            <pattern>co.aikar.taskchain</pattern>
+                            <shadedPattern>[YOUR PLUGIN PACKAGE].taskchain</shadedPattern> <!-- Replace this -->
+                        </relocation>
+                </relocations
                 <executions>
                     <execution>
                         <phase>package</phase>
@@ -53,7 +59,10 @@ You will also need to shade the library into your plugin jar.
 </project>
 
 ```
-Replace TASKCHAIN VERSION with the latest version found on the [TaskChain home page](../)
+Replace `[TASKCHAIN VERSION]` with the latest version found on the [TaskChain home page](../). 
+
+Replace `[YOUR PLUGIN PACKAGE]` with a package to your plugin so that TaskChain is relocated to it.
+
 ### Gradle
 First you will need to add the repositories (you should already have Spigot) and the dependency to your build.gradle.
 You will also need to shadow the library into your plugin jar.
@@ -79,12 +88,19 @@ repositories {
 }
 
 dependencies {
-    compile "co.aikar:taskchain-bukkit:<TASKCHAIN_VERSION>"
+    compileOnly "co.spigotmc:spigot-api:1.15.2-R0.1-SNAPSHOT"
+    compile "co.aikar:taskchain-bukkit:[TASKCHAIN VERSION]" // Replace TASKCHAIN_VERSION
+}
+
+shadowJar {
+    relocate 'co.aikar.taskchain', '[YOUR PLUGIN PACKAGE].taskchain'
 }
 
 build.dependsOn shadowJar
 ```
-Replace <TASKCHAIN_VERSION> with the latest version found on the [TaskChain home page](../)
+Replace `[TASKCHAIN VERSION]` with the latest version found on the [TaskChain home page](../). 
+
+Replace `[YOUR PLUGIN PACKAGE]` with a package to your plugin so that TaskChain is relocated to it.
 
 ### Ant
 Did you see my comment about getting off dinosaurs on the [README](https://github.com/aikar/TaskChain/blob/master/README.md#why-does-it-require-java-8)? Yeah... that applies here too. Please use a modern build tool like Maven or Gradle!
