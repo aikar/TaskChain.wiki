@@ -38,13 +38,13 @@ You will also need to shade the library into your plugin jar.
                 <version>3.1.1</version>
                 <configuration>
                     <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml</dependencyReducedPomLocation>
-                </configuration>
-                <relocations>
+                    <relocations>
                         <relocation>
                             <pattern>co.aikar.taskchain</pattern>
                             <shadedPattern>[YOUR PLUGIN PACKAGE].taskchain</shadedPattern> <!-- Replace this -->
-                        </relocation>
-                </relocations>
+                         </relocation>
+                     </relocations>
+                </configuration>
                 <executions>
                     <execution>
                         <phase>package</phase>
